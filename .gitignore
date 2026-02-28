@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+*.pyc
+
+# OAuth secrets/tokens
+config/credentials.json
+config/tokens/
+
+# generated output
+output/
+
+# frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+
+config/accounts.json

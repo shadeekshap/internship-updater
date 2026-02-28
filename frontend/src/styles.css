@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Helvetica Neue", Arial, "Arial Narrow", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #10131a;
+  color: #f6f7f9;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.subtitle {
+  margin-top: -8px;
+  opacity: 0.85;
+}
+
+.card {
+  background: #171b23;
+  border: 1px solid #2a3242;
+  border-radius: 2px;
+  padding: 16px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"] {
+  border: 1px solid #3e4961;
+  border-radius: 2px;
+  background: #0f131a;
+  color: #fff;
+  padding: 8px 10px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button-row,
+.scheduler-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+
+button,
+.button-link {
+  background: #3a74ff;
+  color: white;
+  border: none;
+  border-radius: 2px;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 2px;
+  background: #24314a;
+}
+
+.stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid #2f3748;
+  border-radius: 2px;
+}
+
+table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid #2f3748;
+  text-align: left;
+  padding: 8px;
+  vertical-align: top;
+  font-size: 0.85rem;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #1c2230;
+}
+
+.success {
+  color: #70e39a;
+}
+
+.error {
+  color: #ff8b8b;
+}
