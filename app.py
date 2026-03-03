@@ -324,6 +324,8 @@ REJECTION_PATTERNS = [
 NEXT_STEP_PATTERNS = [
     r"next step",
     r"interview",
+    r"phone screen",
+    r"technical screen",
     r"assessment",
     r"under review",
     r"complete .* application",
@@ -334,15 +336,19 @@ NEXT_STEP_PATTERNS = [
 
 APPLIED_PATTERNS = [
     r"thank you for applying",
+    r"thank you for your interest",
     r"application received",
     r"application submitted",
     r"we received your application",
     r"you applied for this job",
+    r"received your interest",
+    r"we have received your",
 ]
 
 
 HIRING_CONTEXT_PATTERNS = [
     r"\bintern(?:ship)?\b",
+    r"\bnew grad\b",
     r"\bjob\b",
     r"\brole\b",
     r"\bposition\b",
@@ -363,11 +369,14 @@ HIRING_CONTEXT_PATTERNS = [
 
 APPLICATION_SIGNAL_PATTERNS = [
     r"thank you for applying",
+    r"thank you for your interest",
     r"application received",
     r"application submitted",
     r"we received your application",
     r"applied for this job",
     r"application for",
+    r"we have received your",
+    r"your candidacy",
 ]
 
 ATS_SENDER_PATTERNS = [
@@ -420,7 +429,9 @@ def has_hiring_context(subject: str, snippet: str, from_name: str, from_email: s
 
     has_application_signal = any(re.search(p, text) for p in APPLICATION_SIGNAL_PATTERNS)
     has_ats_sender_signal = any(re.search(p, (from_email or "").lower()) for p in ATS_SENDER_PATTERNS)
-    return has_application_signal and has_ats_sender_signal
+    sender = (from_email or "").lower()
+    sender_looks_company = bool(re.search(r"\.(com|io|ai|co|org|edu)$", sender))
+    return has_application_signal and (has_ats_sender_signal or sender_looks_company)
 
 
 def detect_event_type(subject: str, snippet: str) -> str:

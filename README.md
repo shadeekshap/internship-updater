@@ -1,5 +1,66 @@
 # Internship Updater
 
+> Public repo note: The current frontend is configured for a personal workflow. To reuse this project with your own setup, update default accounts/date/filter values in `backend/main.py`.
+
+## Make it work for yourself
+
+Follow this once before running the app:
+
+1. **Clone and install dependencies**
+   ```bash
+   git clone <your-repo-url>
+   cd internship-updater
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   cd frontend
+   npm install
+   cd ..
+   ```
+
+2. **Create your Gmail OAuth app (Google Cloud Console)**
+   - Create/select a project
+   - Enable **Gmail API**
+   - OAuth consent screen:
+     - User type: **External**
+     - Publishing status: **Testing**
+     - Add your email(s) as test users
+   - Create OAuth Client ID:
+     - Application type: **Desktop app**
+   - Download the JSON and save it as:
+     - `config/credentials.json`
+
+3. **Set your own scan defaults**
+   - Open `backend/main.py`
+   - Edit `DEFAULT_ACCOUNTS` with your email address(es)
+   - Edit `DEFAULT_SETTINGS`:
+     - `start_date` in `YYYY-MM-DD`
+     - `include_spam` (`True/False`)
+     - `include_promotions_updates` (`True/False`)
+
+4. **Run backend + frontend**
+   - Terminal 1:
+     ```bash
+     cd "/absolute/path/to/internship-updater"
+     source .venv/bin/activate
+     uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+     ```
+   - Terminal 2:
+     ```bash
+     cd "/absolute/path/to/internship-updater/frontend"
+     npm run dev -- --host 127.0.0.1 --port 5173
+     ```
+   - Open: `http://127.0.0.1:5173`
+
+5. **Use the app**
+   - Click **Scan** to refresh one CSV:
+     - `output/internship_log.csv`
+   - Click **Open Connected Google Sheet** to open your sheet link.
+
+6. **(Optional) Change Google Sheet destination**
+   - Open `frontend/src/App.tsx`
+   - Replace `SHEET_URL` with your own sheet link.
+
 Internship Updater scans Gmail for internship-related threads and generates one combined tracking CSV:
 
 - `Submitted` (application confirmation)
@@ -90,16 +151,26 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open `http://127.0.0.1:5173`.
 
 From the UI you can:
 
-- set account emails, start date, and scan filters
-- run scans and view table results
-- download `internship_log.csv`
-- enable/disable local daily scheduling (launchd)
+- run a scan (`Scan`) that refreshes one CSV file
+- open your connected Google Sheet in a new tab
 
-## Backend API
+### Personal mode defaults in UI flow
+
+The current UI flow is simplified for personal use:
+
+- fixed accounts
+- fixed start date (`2025-06-26`)
+- fixed filters (`include_spam=true`, `include_promotions_updates=true`)
+
+Each scan updates a single file:
+
+- `output/internship_log.csv`
+
+## Backend API (available)
 
 - `GET /api/settings` - load saved settings + accounts + schedule status
 - `POST /api/settings` - save accounts/settings
@@ -108,9 +179,9 @@ From the UI you can:
 - `GET /api/download` - download CSV
 - `POST /api/schedule` - enable/disable daily launchd job
 
-## macOS daily scheduler
+## Optional macOS daily scheduler
 
-Scheduling is managed through backend API/UI and writes:
+Scheduling can be managed through backend API and writes:
 
 - `~/Library/LaunchAgents/com.shade.internshipupdater.plist`
 
